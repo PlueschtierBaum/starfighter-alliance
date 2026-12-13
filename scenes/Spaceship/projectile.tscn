@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://txt6in5bf0xd"]
+
+[ext_resource type="Texture2D" uid="uid://drwp3qw1gf76n" path="res://assets/projectile.png" id="1_nedng"]
+[ext_resource type="Script" path="res://scripts/Spaceships/projectile.gd" id="1_qsmba"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4pt7"]
+radius = 11.0
+height = 44.0
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource("1_qsmba")
+
+[node name="Skin" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("1_nedng")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("CapsuleShape2D_f4pt7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(5.96046e-08, 1)
+scale = Vector2(1.1, 2.1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,137 @@
+[gd_scene load_steps=17 format=3 uid="uid://gh637614f61p"]
+
+[ext_resource type="Script" path="res://scripts/GameScreen/GameScreen.gd" id="1_cvuv7"]
+[ext_resource type="Shader" path="res://scripts/GameScreen/GameScreenBackground.gdshader" id="2_qb5qw"]
+[ext_resource type="Texture2D" uid="uid://bx8lxwr6pon0" path="res://assets/GameScreen/GameScreenBackground.png" id="3_qt384"]
+[ext_resource type="Shader" path="res://scripts/GameScreen/GameScreenPlanet.gdshader" id="4_q6e6w"]
+[ext_resource type="Texture2D" uid="uid://o2ki5svaej6w" path="res://assets/GameScreen/Planet.png" id="5_8ludw"]
+[ext_resource type="Script" path="res://scripts/GameScreen/Timer.gd" id="7_ol8vq"]
+[ext_resource type="PackedScene" uid="uid://ddk71fp3xjud8" path="res://scenes/GameScreen/WaveGenerator.tscn" id="8_i3qct"]
+[ext_resource type="PackedScene" uid="uid://ddl8xgewj3fm" path="res://scenes/GameScreen/PauseMenu.tscn" id="9_ahi6c"]
+[ext_resource type="PackedScene" uid="uid://cvgvfbaqljdpg" path="res://scenes/GameScreen/Shop.tscn" id="10_olg57"]
+[ext_resource type="AudioStream" uid="uid://kjbele05kgbe" path="res://assets/GameScreen/Brave-Pilots-_Menu-Screen_.mp3" id="11_5mo5l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g1mj0"]
+shader = ExtResource("2_qb5qw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhnh1"]
+shader = ExtResource("4_q6e6w")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e2nj3"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yt54h"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7qb28"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kd8hc"]
+normal = Vector2(0, 1)
+
+[node name="Gamescreen" type="Node2D"]
+script = ExtResource("1_cvuv7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_g1mj0")
+offset_left = -38.0
+offset_top = -2.0
+offset_right = 1962.0
+offset_bottom = 1998.0
+texture = ExtResource("3_qt384")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fhnh1")
+offset_right = 2000.0
+offset_bottom = 3000.0
+texture = ExtResource("5_8ludw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 540)
+shape = SubResource("WorldBoundaryShape2D_e2nj3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(960, 1080)
+shape = SubResource("WorldBoundaryShape2D_yt54h")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1920, 540)
+shape = SubResource("WorldBoundaryShape2D_7qb28")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(960, 0)
+shape = SubResource("WorldBoundaryShape2D_kd8hc")
+
+[node name="CountdownTimer" type="Timer" parent="."]
+process_mode = 3
+wait_time = 3.0
+script = ExtResource("7_ol8vq")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 907.5
+offset_top = 479.0
+offset_right = 964.5
+offset_bottom = 616.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "3"
+
+[node name="WaveGenerator" parent="." instance=ExtResource("8_i3qct")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_ahi6c")]
+z_index = 10
+offset_left = 960.0
+offset_top = 540.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Lives" type="Label" parent="."]
+offset_left = 1523.0
+offset_top = 21.0
+offset_right = 1906.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 2
+
+[node name="Waves" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 775.0
+offset_top = 50.0
+offset_right = 1158.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="Points" type="Label" parent="."]
+offset_left = 1523.0
+offset_top = 139.0
+offset_right = 1906.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 2
+
+[node name="Shop" parent="." instance=ExtResource("10_olg57")]
+offset_left = 960.0
+offset_top = 520.0
+offset_right = 960.0
+offset_bottom = 520.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_5mo5l")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="timeout" from="CountdownTimer" to="CountdownTimer" method="_on_timeout"]

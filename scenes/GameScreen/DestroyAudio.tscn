@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ba3prb6aq25ad"]
+
+[ext_resource type="Script" path="res://scripts/GameScreen/DestroyAudio.gd" id="1_pp1dh"]
+
+[node name="DestroyAudio" type="AudioStreamPlayer2D"]
+script = ExtResource("1_pp1dh")

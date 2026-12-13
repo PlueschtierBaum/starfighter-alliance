@@ -1,0 +1,357 @@
+[gd_scene load_steps=21 format=3 uid="uid://djo6dtg8yfqfg"]
+
+[ext_resource type="Texture2D" uid="uid://hesuvm53inds" path="res://assets/Spaceships/XWing/XWing_Red.png" id="1_7muv8"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/SegmentLeft.gd" id="1_aicmr"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/SelectColor.gd" id="1_u7klh"]
+[ext_resource type="Shader" path="res://scripts/SpaceshipSelectionScreen/ShipMiddleBackground.gdshader" id="2_r7eih"]
+[ext_resource type="Shader" path="res://scripts/SpaceshipSelectionScreen/ColorSelectionScreen.gdshader" id="2_tmmlv"]
+[ext_resource type="Texture2D" uid="uid://ddk5kshhjgcey" path="res://assets/SpaceshipSelectionScreen/ContainerBackground.png" id="3_7pxs6"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/BtnStartGame.gd" id="3_37828"]
+[ext_resource type="Texture2D" uid="uid://d3oo0ts86glw4" path="res://assets/start_screen_background.png" id="3_fy802"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/SegmentMiddle.gd" id="5_w61nu"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/SpaceshipSelection.gd" id="6_nt6q7"]
+[ext_resource type="Script" path="res://scripts/SpaceshipSelectionScreen/SegmentRight.gd" id="6_rgjid"]
+[ext_resource type="Texture2D" uid="uid://cvj0kwew7rnh7" path="res://assets/Spaceships/YFighter/YFighter_Yellow.png" id="6_xijjl"]
+[ext_resource type="Shader" path="res://scripts/SpaceshipSelectionScreen/ShipRightBackground.gdshader" id="7_58wit"]
+[ext_resource type="Texture2D" uid="uid://5qfd114nnjh7" path="res://assets/Spaceships/MillenniumFalcon/MillenniumFalcon_White.png" id="10_2o7t1"]
+[ext_resource type="AudioStream" uid="uid://c4ojdpbdj21gc" path="res://assets/SpaceshipSelectionScreen/Space-Heroes.mp3" id="15_x66pj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7j6fn"]
+shader = ExtResource("2_tmmlv")
+shader_parameter/blur_amount = 2.57
+
+[sub_resource type="Theme" id="Theme_xctyv"]
+default_font_size = 30
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uictg"]
+shader = ExtResource("2_r7eih")
+shader_parameter/offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qk1po"]
+shader = ExtResource("2_r7eih")
+shader_parameter/offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ly4g5"]
+shader = ExtResource("7_58wit")
+shader_parameter/offset = 0.0
+
+[node name="RaumschiffSelectionScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectColor" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u7klh")
+
+[node name="TextureRect" type="TextureRect" parent="SelectColor"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_7j6fn")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fy802")
+
+[node name="Spaceship" type="TextureRect" parent="SelectColor"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 292.0
+offset_top = -298.0
+offset_right = 356.0
+offset_bottom = -234.0
+grow_vertical = 2
+scale = Vector2(8, 8)
+texture = ExtResource("1_7muv8")
+
+[node name="OptionButton" type="OptionButton" parent="SelectColor"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -666.0
+offset_top = -31.0
+offset_right = -234.0
+offset_bottom = 35.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_xctyv")
+theme_override_font_sizes/font_size = 30
+selected = 0
+item_count = 9
+popup/item_0/text = "Rot"
+popup/item_1/text = "Blau"
+popup/item_1/id = 1
+popup/item_2/text = "Gelb"
+popup/item_2/id = 2
+popup/item_3/text = "Orange"
+popup/item_3/id = 3
+popup/item_4/text = "Grün"
+popup/item_4/id = 4
+popup/item_5/text = "Violet"
+popup/item_5/id = 5
+popup/item_6/text = "Weiß"
+popup/item_6/id = 6
+popup/item_7/text = "Schwarz"
+popup/item_7/id = 7
+popup/item_8/text = "Transparent"
+popup/item_8/id = 8
+
+[node name="BtnStartGame" type="Button" parent="SelectColor"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 960.0
+offset_top = -119.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Spiel starten
+"
+script = ExtResource("3_37828")
+
+[node name="BtnRandomColor" type="Button" parent="SelectColor"]
+layout_mode = 0
+offset_left = 1254.0
+offset_top = 606.0
+offset_right = 1686.0
+offset_bottom = 672.0
+theme_override_font_sizes/font_size = 40
+text = "Zufällige Farbe"
+
+[node name="BtnBack" type="Button" parent="SelectColor"]
+layout_mode = 0
+offset_top = 961.0
+offset_right = 960.0
+offset_bottom = 1081.0
+theme_override_font_sizes/font_size = 40
+text = "Zurück"
+
+[node name="SelectSpaceship" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_nt6q7")
+
+[node name="SegmentLeft" type="Control" parent="SelectSpaceship"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+script = ExtResource("1_aicmr")
+
+[node name="BackgroundLeft" type="TextureRect" parent="SelectSpaceship/SegmentLeft"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_uictg")
+layout_mode = 2
+offset_right = 640.0
+offset_bottom = 1080.0
+texture = ExtResource("3_7pxs6")
+
+[node name="XFighter" type="TextureRect" parent="SelectSpaceship/SegmentLeft"]
+layout_mode = 2
+offset_left = 187.0
+offset_top = 457.0
+offset_right = 251.0
+offset_bottom = 521.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("1_7muv8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectSpaceship/SegmentLeft"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 55.0
+offset_right = 217.0
+offset_bottom = 137.0
+
+[node name="Name" type="Label" parent="SelectSpaceship/SegmentLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "X-Fighter"
+
+[node name="Speed" type="Label" parent="SelectSpaceship/SegmentLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Speed: "
+
+[node name="Lives" type="Label" parent="SelectSpaceship/SegmentLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Lives:"
+
+[node name="ShotPower" type="Label" parent="SelectSpaceship/SegmentLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Range:"
+
+[node name="ShotRate" type="Label" parent="SelectSpaceship/SegmentLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Rate"
+
+[node name="SegmentMiddle" type="Control" parent="SelectSpaceship"]
+anchors_preset = 0
+offset_left = 640.0
+offset_right = 680.0
+offset_bottom = 40.0
+script = ExtResource("5_w61nu")
+
+[node name="BackgroundMiddle" type="TextureRect" parent="SelectSpaceship/SegmentMiddle"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_qk1po")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7pxs6")
+
+[node name="YFighter" type="TextureRect" parent="SelectSpaceship/SegmentMiddle"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 467.0
+offset_right = 244.0
+offset_bottom = 531.0
+scale = Vector2(5, 5)
+texture = ExtResource("6_xijjl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectSpaceship/SegmentMiddle"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 55.0
+offset_right = 217.0
+offset_bottom = 137.0
+
+[node name="Name" type="Label" parent="SelectSpaceship/SegmentMiddle/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Y-Fighter"
+
+[node name="Speed" type="Label" parent="SelectSpaceship/SegmentMiddle/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Speed: "
+
+[node name="Lives" type="Label" parent="SelectSpaceship/SegmentMiddle/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Lives:"
+
+[node name="ShotPower" type="Label" parent="SelectSpaceship/SegmentMiddle/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Range:"
+
+[node name="ShotRate" type="Label" parent="SelectSpaceship/SegmentMiddle/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Rate"
+
+[node name="SegmentRight" type="Control" parent="SelectSpaceship"]
+anchors_preset = 0
+offset_left = 1280.0
+offset_right = 1320.0
+offset_bottom = 40.0
+script = ExtResource("6_rgjid")
+
+[node name="BackgroundRight" type="TextureRect" parent="SelectSpaceship/SegmentRight"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ly4g5")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7pxs6")
+
+[node name="MilleniumFalcon" type="TextureRect" parent="SelectSpaceship/SegmentRight"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 361.0
+offset_right = 155.0
+offset_bottom = 425.0
+scale = Vector2(7, 7)
+texture = ExtResource("10_2o7t1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectSpaceship/SegmentRight"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 54.0
+offset_right = 217.0
+offset_bottom = 293.0
+
+[node name="Name" type="Label" parent="SelectSpaceship/SegmentRight/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Millenium Falcon"
+
+[node name="Speed" type="Label" parent="SelectSpaceship/SegmentRight/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Speed: "
+
+[node name="Lives" type="Label" parent="SelectSpaceship/SegmentRight/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Lives:"
+
+[node name="ShotPower" type="Label" parent="SelectSpaceship/SegmentRight/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Range:"
+
+[node name="ShotRate" type="Label" parent="SelectSpaceship/SegmentRight/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Shot Rate"
+
+[node name="BtnBack" type="Button" parent="SelectSpaceship"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -94.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Zurück"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_x66pj")
+autoplay = true
+
+[connection signal="item_selected" from="SelectColor/OptionButton" to="SelectColor" method="_on_color_selected"]
+[connection signal="pressed" from="SelectColor/BtnStartGame" to="SelectColor/BtnStartGame" method="_on_pressed"]
+[connection signal="pressed" from="SelectColor/BtnRandomColor" to="SelectColor" method="_on_btn_random_color_pressed"]
+[connection signal="pressed" from="SelectColor/BtnBack" to="SelectColor" method="_on_btn_back_pressed"]
+[connection signal="gui_input" from="SelectSpaceship/SegmentLeft" to="SelectSpaceship/SegmentLeft" method="_on_left_gui_input"]
+[connection signal="mouse_entered" from="SelectSpaceship/SegmentLeft" to="SelectSpaceship/SegmentLeft" method="_on_left_mouse_entered"]
+[connection signal="mouse_exited" from="SelectSpaceship/SegmentLeft" to="SelectSpaceship/SegmentLeft" method="_on_left_mouse_exited"]
+[connection signal="mouse_entered" from="SelectSpaceship/SegmentLeft/BackgroundLeft" to="SelectSpaceship/SegmentLeft" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="SelectSpaceship/SegmentLeft/BackgroundLeft" to="SelectSpaceship/SegmentLeft" method="_on_mouse_exited"]
+[connection signal="gui_input" from="SelectSpaceship/SegmentMiddle" to="SelectSpaceship/SegmentMiddle" method="_on_middle_gui_input"]
+[connection signal="mouse_entered" from="SelectSpaceship/SegmentMiddle" to="SelectSpaceship/SegmentMiddle" method="_on_middle_mouse_entered"]
+[connection signal="mouse_exited" from="SelectSpaceship/SegmentMiddle" to="SelectSpaceship/SegmentMiddle" method="_on_middle_mouse_exited"]
+[connection signal="gui_input" from="SelectSpaceship/SegmentRight" to="SelectSpaceship/SegmentRight" method="_on_right_gui_input"]
+[connection signal="mouse_entered" from="SelectSpaceship/SegmentRight" to="SelectSpaceship/SegmentRight" method="_on_right_mouse_entered"]
+[connection signal="mouse_exited" from="SelectSpaceship/SegmentRight" to="SelectSpaceship/SegmentRight" method="_on_right_mouse_exited"]
+[connection signal="pressed" from="SelectSpaceship/BtnBack" to="SelectSpaceship" method="_on_btn_back_pressed"]

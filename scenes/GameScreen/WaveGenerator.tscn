@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddk71fp3xjud8"]
+
+[ext_resource type="Script" path="res://scripts/GameScreen/WaveGenerator.gd" id="1_b56b0"]
+
+[node name="WaveGenerator" type="Node2D"]
+script = ExtResource("1_b56b0")
+
+[node name="Marker2D1" type="Marker2D" parent="."]
+position = Vector2(192, -256)
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(576, -256)
+
+[node name="Marker2D3" type="Marker2D" parent="."]
+position = Vector2(960, -256)
+
+[node name="Marker2D4" type="Marker2D" parent="."]
+position = Vector2(1344, -256)
+
+[node name="Marker2D5" type="Marker2D" parent="."]
+position = Vector2(1760, -256)
+
+[node name="Cooldown" type="Timer" parent="." groups=["Obstacle"]]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

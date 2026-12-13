@@ -1,0 +1,26 @@
+{
+  "spaceships": [
+	{
+	  "name": "X-Fighter",
+	  "lives": -1,
+	  "speed": 200,
+	  "shotPower": 10,
+	  "shotRate": 0.5,
+	  "color": "red"
+	},
+	{
+	  "name": "Y-Fighter",
+	  "lives": 3,
+	  "speed": 150,
+	  "extra_field": "ignore_me"
+	},
+	{
+	  "name": "Millenium Falcon",
+	  "lives": "wrong_type",
+	  "speed": 300,
+	  "shotPower": 20,
+	  "shotRate": "0.7",
+	  "unnecessary": 123
+	}
+  ]
+}

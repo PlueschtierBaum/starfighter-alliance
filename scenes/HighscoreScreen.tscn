@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://dslk816kgig67"]
+
+[ext_resource type="Script" path="res://scripts/Global/DatabaseManager.gd" id="1_0yvw3"]
+[ext_resource type="Script" path="res://scripts/HighscoreScreen/ListHighscore.gd" id="2_5lv8v"]
+[ext_resource type="Texture2D" uid="uid://bsl6f7l35bj30" path="res://assets/highscore_screen_background.png" id="2_6t070"]
+[ext_resource type="Shader" path="res://scripts/HighscoreScreen/highscore_screen_background.gdshader" id="2_18arr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdvtt"]
+shader = ExtResource("2_18arr")
+
+[node name="HighscoreScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0yvw3")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_bdvtt")
+layout_mode = 0
+offset_right = 1917.0
+offset_bottom = 1917.0
+texture = ExtResource("2_6t070")
+
+[node name="HighscoreList" type="ItemList" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 179.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+script = ExtResource("2_5lv8v")
+
+[node name="BtnBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 38.0
+offset_right = 250.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 40
+text = "Zurück"
+
+[connection signal="pressed" from="BtnBack" to="." method="_on_btn_back_pressed"]

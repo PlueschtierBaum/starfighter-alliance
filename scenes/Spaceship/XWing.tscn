@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://djs2v7ykjbhjt"]
+
+[ext_resource type="Script" path="res://scripts/Spaceships/XWing.gd" id="1_r1uhl"]
+[ext_resource type="Texture2D" uid="uid://hesuvm53inds" path="res://assets/Spaceships/XWing/XWing_Red.png" id="1_rluj3"]
+[ext_resource type="AudioStream" uid="uid://cen35ghlokmeu" path="res://assets/Spaceships/laserRetro_004.mp3" id="3_gv00v"]
+[ext_resource type="AudioStream" uid="uid://dbgwe2k1vqsc8" path="res://assets/Spaceships/engine-6000.mp3" id="4_gccx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rveg"]
+size = Vector2(191.5, 192.5)
+
+[node name="XWing" type="CharacterBody2D"]
+script = ExtResource("1_r1uhl")
+
+[node name="Skin" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("1_rluj3")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(-88, -84)
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(88, -84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.25, -0.25)
+shape = SubResource("RectangleShape2D_5rveg")
+
+[node name="Cooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="ShootingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_gv00v")
+volume_db = -20.0
+
+[node name="MovingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_gccx8")
+volume_db = -15.0

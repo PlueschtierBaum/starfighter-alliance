@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cib6iyaxrco5q"
+path="res://.godot/imported/Hurting The Robot.wav-1c6254f26142f870824e2241f7f58b1c.sample"
+
+[deps]
+
+source_file="res://assets/GameScreen/Hurting The Robot.wav"
+dest_files=["res://.godot/imported/Hurting The Robot.wav-1c6254f26142f870824e2241f7f58b1c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

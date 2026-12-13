@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3 uid="uid://5eekoil126la"]
+
+[ext_resource type="Script" path="res://scripts/EndScreen.gd" id="1_8f02y"]
+[ext_resource type="Texture2D" uid="uid://ddk5kshhjgcey" path="res://assets/SpaceshipSelectionScreen/ContainerBackground.png" id="2_4tva4"]
+[ext_resource type="Texture2D" uid="uid://cd1amoq0fs013" path="res://assets/Spaceships/MillenniumFalcon/MillenniumFalcon_Red.png" id="3_aalt6"]
+
+[node name="Endscreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8f02y")
+
+[node name="BackgroundLeft" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 960.0
+grow_vertical = 2
+texture = ExtResource("2_4tva4")
+stretch_mode = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -617.0
+offset_top = 441.0
+offset_right = -378.0
+offset_bottom = 504.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Hauptmenü"
+
+[node name="ItemList" type="ItemList" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -960.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -786.0
+offset_top = 74.0
+offset_right = -213.0
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="LblPoints" type="Label" parent="."]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 720.0
+offset_right = 283.0
+offset_bottom = 803.0
+theme_override_font_sizes/font_size = 60
+text = "Punkte: "
+
+[node name="LblWaves" type="Label" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 836.0
+offset_right = 262.0
+offset_bottom = 919.0
+theme_override_font_sizes/font_size = 60
+text = "Wellen:"
+horizontal_alignment = 1
+
+[node name="Spaceship" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 241.0
+offset_right = 680.0
+offset_bottom = 673.0
+texture = ExtResource("3_aalt6")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

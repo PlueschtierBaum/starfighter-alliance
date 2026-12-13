@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://irjn7y2jlivc"]
+
+[ext_resource type="AudioStream" uid="uid://ctvxcun70rqiq" path="res://assets/zipclick.mp3" id="1_xgtxb"]
+[ext_resource type="Script" path="res://scripts/Global/ButtonAudio.gd" id="2_1iart"]
+
+[node name="ButtonAudio" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_xgtxb")
+volume_db = 24.0
+script = ExtResource("2_1iart")
